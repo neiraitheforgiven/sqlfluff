@@ -186,6 +186,20 @@ def test_malformed_record_date_field_rejected(expression: str) -> None:
     assert _violations(f"BEGIN t_Value := {expression}; END;\n/\n")
 
 
+def test_qualified_visible_field_parses_in_case_expression() -> None:
+    assert not _violations(
+        "BEGIN t_Value := CASE WHEN t_Record.Visible = 'Y' "
+        "THEN 1 ELSE 0 END; END;\n/\n"
+    )
+
+
+def test_case_statement_keeps_parenthesized_when_conditions_in_separate_arms() -> None:
+    assert not _violations(
+        "BEGIN CASE WHEN (1 = 1) OR 2 = 2 THEN null; "
+        "WHEN (1 = 2) OR 2 = 3 THEN null; END CASE; END;\n/\n"
+    )
+
+
 def test_date_remains_reserved_as_unqualified_sql_identifier() -> None:
     """Record field support must not unreserve DATE in ordinary SQL."""
     assert _violations("SELECT DATE FROM dual;")

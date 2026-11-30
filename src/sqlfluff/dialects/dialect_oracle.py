@@ -193,6 +193,7 @@ oracle_dialect.add(
     OracleKeywordRecordFieldGrammar=OneOf(
         StringParser("DATE", IdentifierSegment, type="naked_identifier"),
         StringParser("ROWS", IdentifierSegment, type="naked_identifier"),
+        StringParser("VISIBLE", IdentifierSegment, type="naked_identifier"),
     ),
     OracleRecordFieldIdentifierGrammar=OneOf(
         Ref("SingleIdentifierGrammar"),
@@ -1328,7 +1329,10 @@ class StatementSegment(ansi.StatementSegment):
             Ref("RecordTypeDefinitionSegment"),
             Ref("DeclareCursorVariableSegment"),
             Ref("ExecuteImmediateSegment"),
-            Ref("FunctionSegment"),
+            Ref(
+                "FunctionSegment",
+                exclude=Sequence("WHEN", Ref("ExpressionSegment"), "THEN"),
+            ),
             Ref("IfExpressionStatement"),
             Ref("CaseStatementSegment"),
             Ref("CaseExpressionSegment"),
