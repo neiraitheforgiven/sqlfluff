@@ -2281,7 +2281,7 @@ class ColumnReferenceSegment(ObjectReferenceSegment):
                 allow_gaps=False,
             ),
             Ref("DotSegment"),
-            OneOf("COLUMN_VALUE", "ROWNUM"),
+            OneOf("COLUMN_VALUE", "ROWNUM", "ROWID"),
             allow_gaps=False,
         ),
         Sequence(
