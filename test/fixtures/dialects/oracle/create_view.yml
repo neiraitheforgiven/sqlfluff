@@ -3,9 +3,9 @@
 # computed by SQLFluff when running the tests. Please run
 # `python test/generate_parse_fixture_yml.py`  to generate them after adding or
 # altering SQL files.
-_hash: 9cbc825127a91c77c5bf8a7357b8c987102f914c1b75ebf24c1e925abd5b62a1
+_hash: 7d2fc32a3fae65fb54c0057cf4aae8f4d50d6e78689e61811ee7c18bfad9a2e1
 file:
-  batch:
+- batch:
   - statement:
       create_view_statement:
       - keyword: CREATE
@@ -120,6 +120,45 @@ file:
       - keyword: CONSTRAINT
       - naked_identifier: PERSON_IDS_CK
   - statement_terminator: ;
+  - statement:
+      create_view_statement:
+      - keyword: CREATE
+      - keyword: VIEW
+      - table_reference:
+          naked_identifier: ROUNDED_EFFORT
+      - keyword: AS
+      - select_statement:
+          select_clause:
+            keyword: SELECT
+            select_clause_element:
+              expression:
+                function:
+                  function_name:
+                    function_name_identifier:
+                      function_name_identifier: ROUND
+                  function_contents:
+                    bracketed:
+                      start_bracket: (
+                      expression:
+                        column_reference:
+                          naked_identifier: EFFORT
+                        binary_operator: '*'
+                        numeric_literal: '4'
+                      end_bracket: )
+                binary_operator: /
+                numeric_literal: '4'
+              alias_expression:
+                naked_identifier: EFFORT
+          from_clause:
+            keyword: FROM
+            from_expression:
+              from_expression_element:
+                table_expression:
+                  table_reference:
+                    naked_identifier: ASSIGNMENTS
+  - slash_buffer_executor:
+      slash: /
+- batch:
   - statement:
       create_view_statement:
       - keyword: CREATE

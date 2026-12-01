@@ -1575,6 +1575,29 @@ class SlashBufferExecutorSegment(BaseSegment):
     type = "slash_buffer_executor"
     match_grammar = Ref("SlashSegment")
 
+    @classmethod
+    def match(
+        cls,
+        segments: SegmentSequence[BaseSegment],
+        idx: int,
+        parse_context: ParseContext,
+    ) -> MatchResult:
+        """Only match a slash on a line by itself."""
+        previous = idx - 1
+        while previous >= 0 and segments[previous].is_type("whitespace"):
+            previous -= 1
+        if previous >= 0 and not segments[previous].is_type("newline"):
+            return MatchResult.empty_at(idx)
+
+        following = idx + 1
+        while following < len(segments) and segments[following].is_type("whitespace"):
+            following += 1
+        if following < len(segments) and not segments[following].is_type(
+            "newline", "end_of_file"
+        ):
+            return MatchResult.empty_at(idx)
+        return super().match(segments, idx, parse_context)
+
 
 class CommentStatementSegment(BaseSegment):
     """A `Comment` statement.
