@@ -4309,6 +4309,14 @@ class NullStatementSegment(BaseSegment):
     match_grammar = Sequence("NULL")
 
 
+class MergeUpdateDeleteClauseSegment(BaseSegment):
+    """The `DELETE WHERE` clause of a `MERGE` update."""
+
+    type = "merge_update_delete_clause"
+
+    match_grammar = Sequence("DELETE", Ref("WhereClauseSegment"))
+
+
 class MergeUpdateClauseSegment(BaseSegment):
     """`UPDATE` clause within the `MERGE` statement.
 
@@ -4323,6 +4331,7 @@ class MergeUpdateClauseSegment(BaseSegment):
         Ref("SetClauseListSegment"),
         Dedent,
         Ref("WhereClauseSegment", optional=True),
+        Ref("MergeUpdateDeleteClauseSegment", optional=True),
         Ref("ReturningClauseSegment", optional=True),
     )
 

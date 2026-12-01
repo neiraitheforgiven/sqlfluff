@@ -1,0 +1,215 @@
+# YML test files are auto-generated from SQL files and should not be edited by
+# hand. To help enforce this, the "hash" field in the file must match a hash
+# computed by SQLFluff when running the tests. Please run
+# `python test/generate_parse_fixture_yml.py`  to generate them after adding or
+# altering SQL files.
+_hash: ff65b8b0ccc38d095126c4e21e552f5ebd733e578025e85981f9983ac2a47aaa
+file:
+- batch:
+    statement:
+      create_package_body_statement:
+      - keyword: CREATE
+      - keyword: OR
+      - keyword: REPLACE
+      - keyword: PACKAGE
+      - keyword: BODY
+      - package_reference:
+          naked_identifier: pkg_target
+      - keyword: AS
+      - declare_segment:
+          create_procedure_statement:
+          - keyword: PROCEDURE
+          - function_name:
+              function_name_identifier:
+                function_name_identifier: sync_rows
+          - keyword: IS
+          - begin_end_block:
+            - keyword: BEGIN
+            - statement:
+                merge_statement:
+                - keyword: MERGE
+                - keyword: INTO
+                - table_reference:
+                    naked_identifier: target_table
+                - alias_expression:
+                    naked_identifier: tgt
+                - keyword: USING
+                - table_reference:
+                    naked_identifier: source_table
+                - alias_expression:
+                    naked_identifier: src
+                - join_on_condition:
+                    keyword: 'ON'
+                    bracketed:
+                      start_bracket: (
+                      expression:
+                      - column_reference:
+                        - naked_identifier: tgt
+                        - dot: .
+                        - naked_identifier: id
+                      - comparison_operator:
+                          raw_comparison_operator: '='
+                      - column_reference:
+                        - naked_identifier: src
+                        - dot: .
+                        - naked_identifier: id
+                      end_bracket: )
+                - merge_match:
+                    merge_when_matched_clause:
+                    - keyword: WHEN
+                    - keyword: MATCHED
+                    - keyword: THEN
+                    - merge_update_clause:
+                        keyword: UPDATE
+                        set_clause_list:
+                          keyword: SET
+                          set_clause:
+                          - column_reference:
+                            - naked_identifier: tgt
+                            - dot: .
+                            - naked_identifier: amount
+                          - comparison_operator:
+                              raw_comparison_operator: '='
+                          - column_reference:
+                            - naked_identifier: src
+                            - dot: .
+                            - naked_identifier: amount
+                        where_clause:
+                          keyword: WHERE
+                          expression:
+                          - column_reference:
+                            - naked_identifier: tgt
+                            - dot: .
+                            - naked_identifier: amount
+                          - comparison_operator:
+                            - raw_comparison_operator: <
+                            - raw_comparison_operator: '>'
+                          - column_reference:
+                            - naked_identifier: src
+                            - dot: .
+                            - naked_identifier: amount
+                          - binary_operator: OR
+                          - column_reference:
+                            - naked_identifier: src
+                            - dot: .
+                            - naked_identifier: expired
+                          - comparison_operator:
+                              raw_comparison_operator: '='
+                          - quoted_literal: "'Y'"
+                        merge_update_delete_clause:
+                          keyword: DELETE
+                          where_clause:
+                            keyword: WHERE
+                            expression:
+                              column_reference:
+                              - naked_identifier: src
+                              - dot: .
+                              - naked_identifier: expired
+                              comparison_operator:
+                                raw_comparison_operator: '='
+                              quoted_literal: "'Y'"
+                    merge_when_not_matched_clause:
+                    - keyword: WHEN
+                    - keyword: NOT
+                    - keyword: MATCHED
+                    - keyword: THEN
+                    - merge_insert_clause:
+                        keyword: INSERT
+                        bracketed:
+                        - start_bracket: (
+                        - column_reference:
+                            naked_identifier: id
+                        - comma: ','
+                        - column_reference:
+                            naked_identifier: amount
+                        - end_bracket: )
+                        values_clause:
+                          keyword: VALUES
+                          bracketed:
+                          - start_bracket: (
+                          - expression:
+                              column_reference:
+                              - naked_identifier: src
+                              - dot: .
+                              - naked_identifier: id
+                          - comma: ','
+                          - expression:
+                              column_reference:
+                              - naked_identifier: src
+                              - dot: .
+                              - naked_identifier: amount
+                          - end_bracket: )
+            - statement_terminator: ;
+            - keyword: END
+            - object_reference:
+                naked_identifier: sync_rows
+          - statement_terminator: ;
+      - keyword: END
+      - package_reference:
+          naked_identifier: pkg_target
+      - statement_terminator: ;
+    slash_buffer_executor:
+      slash: /
+- batch:
+    statement:
+      merge_statement:
+      - keyword: MERGE
+      - keyword: INTO
+      - table_reference:
+          naked_identifier: target_table
+      - alias_expression:
+          naked_identifier: tgt
+      - keyword: USING
+      - table_reference:
+          naked_identifier: source_table
+      - alias_expression:
+          naked_identifier: src
+      - join_on_condition:
+          keyword: 'ON'
+          bracketed:
+            start_bracket: (
+            expression:
+            - column_reference:
+              - naked_identifier: tgt
+              - dot: .
+              - naked_identifier: id
+            - comparison_operator:
+                raw_comparison_operator: '='
+            - column_reference:
+              - naked_identifier: src
+              - dot: .
+              - naked_identifier: id
+            end_bracket: )
+      - merge_match:
+          merge_when_matched_clause:
+          - keyword: WHEN
+          - keyword: MATCHED
+          - keyword: THEN
+          - merge_update_clause:
+              keyword: UPDATE
+              set_clause_list:
+                keyword: SET
+                set_clause:
+                - column_reference:
+                  - naked_identifier: tgt
+                  - dot: .
+                  - naked_identifier: amount
+                - comparison_operator:
+                    raw_comparison_operator: '='
+                - column_reference:
+                  - naked_identifier: src
+                  - dot: .
+                  - naked_identifier: amount
+              merge_update_delete_clause:
+                keyword: DELETE
+                where_clause:
+                  keyword: WHERE
+                  expression:
+                    column_reference:
+                    - naked_identifier: tgt
+                    - dot: .
+                    - naked_identifier: amount
+                    comparison_operator:
+                      raw_comparison_operator: '='
+                    numeric_literal: '0'
+    statement_terminator: ;
