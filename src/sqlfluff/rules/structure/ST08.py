@@ -60,6 +60,20 @@ class Rule_ST08(BaseRule):
             if modifier and bracketed:
                 # If there's nothing else in the expression, remove the brackets.
                 if len(expression[0].segments) == 1:
+                    if context.dialect.name == "oracle" and any(
+                        operator.raw == "||"
+                        for operator in bracketed.recursive_crawl("binary_operator")
+                    ):
+                        # Reflowing the replacement loses operator ancestry and
+                        # inserts a space between the two pipes.
+                        anchor = bracketed[0]
+                        contents = self.filter_meta(anchor.segments)[1:-1]
+                        if modifier[0].get_end_loc() == anchor.get_start_loc():
+                            contents = (WhitespaceSegment(),) + contents
+                        return LintResult(
+                            anchor=anchor,
+                            fixes=[LintFix.replace(anchor, contents)],
+                        )
                     anchor, seq = self._remove_unneeded_brackets(context, bracketed)
                 # Otherwise, still make sure there's a space after the DISTINCT.
                 else:

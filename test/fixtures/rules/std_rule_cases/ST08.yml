@@ -68,3 +68,14 @@ test_pass_distinct_subquery_inside_count:
         )
     FROM
         dataset_name.table_name;
+
+test_oracle_distinct_preserves_concatenation:
+  configs:
+    core:
+      dialect: oracle
+  fail_str: |
+    SELECT DISTINCT(code || ' - ' || name) display_name, region FROM streams;
+    SELECT DISTINCT (code || name) display_name FROM streams;
+  fix_str: |
+    SELECT DISTINCT code || ' - ' || name display_name, region FROM streams;
+    SELECT DISTINCT code || name display_name FROM streams;
