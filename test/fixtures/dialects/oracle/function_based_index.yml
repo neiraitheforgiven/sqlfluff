@@ -3,7 +3,7 @@
 # computed by SQLFluff when running the tests. Please run
 # `python test/generate_parse_fixture_yml.py`  to generate them after adding or
 # altering SQL files.
-_hash: db3a8a0397afc11ed1b0d31d6f3b8c427108f4b926917846c65097b014cc8eca
+_hash: 0e2d14aa7b7d4aad3e30bd629ac5305061ee8d2c40f7d2315f6a7ff53866ecbc
 file:
   batch:
   - statement:
@@ -70,4 +70,95 @@ file:
           keyword: TABLESPACE
           object_reference:
             naked_identifier: possedata_ts
+  - statement_terminator: ;
+  - statement:
+      create_index_statement:
+      - keyword: CREATE
+      - keyword: UNIQUE
+      - keyword: INDEX
+      - index_reference:
+          naked_identifier: conditional_ix
+      - keyword: 'ON'
+      - table_reference:
+          naked_identifier: assignments
+      - bracketed:
+          start_bracket: (
+          index_column_definition:
+            expression:
+              case_expression:
+              - keyword: CASE
+              - when_clause:
+                - keyword: WHEN
+                - expression:
+                  - column_reference:
+                      naked_identifier: employee_id
+                  - keyword: IS
+                  - keyword: NOT
+                  - null_literal: 'NULL'
+                - keyword: THEN
+                - expression:
+                  - function:
+                      function_name:
+                        function_name_identifier:
+                          function_name_identifier: TO_CHAR
+                      function_contents:
+                        bracketed:
+                          start_bracket: (
+                          expression:
+                            column_reference:
+                              naked_identifier: employee_id
+                          end_bracket: )
+                  - binary_operator:
+                    - pipe: '|'
+                    - pipe: '|'
+                  - quoted_literal: "', '"
+                  - binary_operator:
+                    - pipe: '|'
+                    - pipe: '|'
+                  - column_reference:
+                      naked_identifier: role_id
+              - keyword: END
+          end_bracket: )
+      - oracle_index_physical_attributes:
+          keyword: TABLESPACE
+          object_reference:
+            naked_identifier: app_ts
+  - statement_terminator: ;
+  - statement:
+      create_index_statement:
+      - keyword: CREATE
+      - keyword: UNIQUE
+      - keyword: INDEX
+      - index_reference:
+          naked_identifier: assignment_ix
+      - keyword: 'ON'
+      - table_reference:
+          naked_identifier: assignments
+      - bracketed:
+        - start_bracket: (
+        - index_column_definition:
+            naked_identifier: employee_id
+        - comma: ','
+        - index_column_definition:
+            expression:
+              case_expression:
+              - keyword: CASE
+              - when_clause:
+                - keyword: WHEN
+                - expression:
+                    column_reference:
+                      naked_identifier: employee_id
+                    keyword: IS
+                    null_literal: 'NULL'
+                - keyword: THEN
+                - expression:
+                    column_reference:
+                      naked_identifier: role_id
+              - keyword: END
+            keyword: DESC
+        - end_bracket: )
+      - oracle_index_physical_attributes:
+          keyword: TABLESPACE
+          object_reference:
+            naked_identifier: app_ts
   - statement_terminator: ;

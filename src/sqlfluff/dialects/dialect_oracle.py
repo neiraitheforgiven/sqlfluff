@@ -1890,6 +1890,7 @@ class IndexColumnDefinitionSegment(BaseSegment):
         OneOf(
             Ref("SingleIdentifierGrammar"),
             Ref("FunctionSegment"),
+            Ref("ExpressionSegment"),
         ),
         OneOf("ASC", "DESC", optional=True),
     )
