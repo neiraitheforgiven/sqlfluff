@@ -1,0 +1,71 @@
+# YML test files are auto-generated from SQL files and should not be edited by
+# hand. To help enforce this, the "hash" field in the file must match a hash
+# computed by SQLFluff when running the tests. Please run
+# `python test/generate_parse_fixture_yml.py`  to generate them after adding or
+# altering SQL files.
+_hash: ee2b6e3b9122eb6ad5ef58283d70a897efa68e863c0fd8bde61fe83332c2cae7
+file:
+  batch:
+    statement:
+      create_package_body_statement:
+      - keyword: CREATE
+      - keyword: OR
+      - keyword: REPLACE
+      - keyword: PACKAGE
+      - keyword: BODY
+      - package_reference:
+          naked_identifier: pkg_example
+      - keyword: AS
+      - declare_segment:
+          create_procedure_statement:
+          - keyword: PROCEDURE
+          - function_name:
+              function_name_identifier:
+                function_name_identifier: save_row
+          - function_parameter_list:
+              bracketed:
+                start_bracket: (
+                parameter: a_record
+                keyword: IN
+                row_type_reference:
+                  naked_identifier: expenses_t
+                  binary_operator: '%'
+                  keyword: ROWTYPE
+                end_bracket: )
+          - keyword: IS
+          - begin_end_block:
+            - keyword: BEGIN
+            - statement:
+                update_statement:
+                  keyword: UPDATE
+                  table_reference:
+                    naked_identifier: expenses_t
+                  set_clause_list:
+                  - keyword: SET
+                  - keyword: ROW
+                  - comparison_operator:
+                      raw_comparison_operator: '='
+                  - object_reference:
+                      naked_identifier: a_record
+                  where_clause:
+                    keyword: WHERE
+                    expression:
+                    - column_reference:
+                        naked_identifier: expense_id
+                    - comparison_operator:
+                        raw_comparison_operator: '='
+                    - column_reference:
+                      - naked_identifier: a_record
+                      - dot: .
+                      - naked_identifier: expense_id
+            - statement_terminator: ;
+            - keyword: END
+            - object_reference:
+                naked_identifier: save_row
+          - statement_terminator: ;
+      - keyword: END
+      - package_reference:
+          naked_identifier: pkg_example
+      - statement_terminator: ;
+    slash_buffer_executor:
+      slash: /

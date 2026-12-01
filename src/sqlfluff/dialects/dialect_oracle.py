@@ -4812,6 +4812,20 @@ class ReturningClauseSegment(BaseSegment):
     )
 
 
+class UpdateSetClauseListSegment(ansi.SetClauseListSegment):
+    """SET clause for UPDATE, including PL/SQL whole-row assignment."""
+
+    match_grammar: Matchable = Sequence(
+        "SET",
+        Indent,
+        OneOf(
+            Sequence("ROW", Ref("EqualsSegment"), Ref("ObjectReferenceSegment")),
+            Delimited(Ref("SetClauseSegment")),
+        ),
+        Dedent,
+    )
+
+
 class UpdateStatementSegment(ansi.UpdateStatementSegment):
     """An `Update` statement.
 
@@ -4819,8 +4833,10 @@ class UpdateStatementSegment(ansi.UpdateStatementSegment):
     """
 
     match_grammar: Matchable = ansi.UpdateStatementSegment.match_grammar.copy(
-        insert=[Ref("ReturningClauseSegment", optional=True)]
-    )
+        insert=[Ref("UpdateSetClauseListSegment")],
+        before=Ref("FromClauseSegment", optional=True),
+        remove=[Ref("SetClauseListSegment")],
+    ).copy(insert=[Ref("ReturningClauseSegment", optional=True)])
 
 
 class DeleteStatementSegment(ansi.DeleteStatementSegment):
