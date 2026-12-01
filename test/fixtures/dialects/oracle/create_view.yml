@@ -3,7 +3,7 @@
 # computed by SQLFluff when running the tests. Please run
 # `python test/generate_parse_fixture_yml.py`  to generate them after adding or
 # altering SQL files.
-_hash: b6815f531db76686031947110f91ee5ea9920df9576c90539b3ba8eab418df8c
+_hash: 9cbc825127a91c77c5bf8a7357b8c987102f914c1b75ebf24c1e925abd5b62a1
 file:
   batch:
   - statement:
@@ -59,6 +59,66 @@ file:
                   alias_expression:
                     naked_identifier: p
           end_bracket: )
+  - statement_terminator: ;
+  - statement:
+      create_view_statement:
+      - keyword: CREATE
+      - keyword: OR
+      - keyword: REPLACE
+      - keyword: VIEW
+      - table_reference:
+          naked_identifier: ACTIVE_PERSONS
+      - keyword: AS
+      - select_statement:
+          select_clause:
+            keyword: SELECT
+            select_clause_element:
+              column_reference:
+                naked_identifier: PERSON_ID
+          from_clause:
+            keyword: FROM
+            from_expression:
+              from_expression_element:
+                table_expression:
+                  table_reference:
+                    naked_identifier: PERSONS
+          where_clause:
+            keyword: WHERE
+            expression:
+              column_reference:
+                naked_identifier: ACTIVE
+              comparison_operator:
+                raw_comparison_operator: '='
+              quoted_literal: "'Y'"
+      - keyword: WITH
+      - keyword: CHECK
+      - keyword: OPTION
+  - statement_terminator: ;
+  - statement:
+      create_view_statement:
+      - keyword: CREATE
+      - keyword: VIEW
+      - table_reference:
+          naked_identifier: PERSON_IDS
+      - keyword: AS
+      - select_statement:
+          select_clause:
+            keyword: SELECT
+            select_clause_element:
+              column_reference:
+                naked_identifier: PERSON_ID
+          from_clause:
+            keyword: FROM
+            from_expression:
+              from_expression_element:
+                table_expression:
+                  table_reference:
+                    naked_identifier: PERSONS
+      - keyword: WITH
+      - keyword: CHECK
+      - keyword: OPTION
+      - keyword: CONSTRAINT
+      - naked_identifier: PERSON_IDS_CK
   - statement_terminator: ;
   - statement:
       create_view_statement:

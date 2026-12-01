@@ -1706,7 +1706,18 @@ class CreateViewStatementSegment(ansi.CreateViewStatementSegment):
         ),
         "AS",
         OptionallyBracketed(
-            Ref("SelectableGrammar"), terminators=[Ref("BatchDelimiterGrammar")]
+            Ref("SelectableGrammar"),
+            terminators=[
+                Ref("BatchDelimiterGrammar"),
+                Sequence("WITH", "CHECK", "OPTION"),
+            ],
+        ),
+        Sequence(
+            "WITH",
+            "CHECK",
+            "OPTION",
+            Sequence("CONSTRAINT", Ref("SingleIdentifierGrammar"), optional=True),
+            optional=True,
         ),
         Ref("WithNoSchemaBindingClauseSegment", optional=True),
     )
