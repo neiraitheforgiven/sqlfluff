@@ -759,6 +759,10 @@ oracle_dialect.replace(
     ColumnConstraintDefaultGrammar=OneOf(
         ansi_dialect.get_grammar("ColumnConstraintDefaultGrammar"),
         Ref("SequencePseudocolumnGrammar"),
+        Sequence(
+            OneOf("DATE", "TIMESTAMP"),
+            TypedParser("single_quote", LiteralSegment, type="date_constructor_literal"),
+        ),
     ),
     # https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/DROP-TABLE.html
     DropBehaviorGrammar=Sequence(

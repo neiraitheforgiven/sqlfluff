@@ -3,7 +3,7 @@
 # computed by SQLFluff when running the tests. Please run
 # `python test/generate_parse_fixture_yml.py`  to generate them after adding or
 # altering SQL files.
-_hash: 84cc4dde7589635c20b9a60ec28137cbb9fe8393f2571db92bb12cefd93706be
+_hash: 185437c5ddd4da69c618d0750fd5858d7320aa64623ec4e05a038528c99ba6e1
 file:
   batch:
   - statement:
@@ -206,6 +206,40 @@ file:
             - dot: .
             - keyword: NEXTVAL
           end_bracket: )
+  - statement_terminator: ;
+  - statement:
+      create_table_statement:
+      - keyword: CREATE
+      - keyword: TABLE
+      - table_reference:
+          naked_identifier: t_history
+      - bracketed:
+        - start_bracket: (
+        - column_definition:
+            naked_identifier: history_end
+            data_type:
+              data_type_identifier: DATE
+            column_constraint_segment:
+            - keyword: DEFAULT
+            - keyword: TIMESTAMP
+            - date_constructor_literal: "'2999-12-31 23:59:59'"
+        - comma: ','
+        - column_definition:
+          - naked_identifier: history_start
+          - data_type:
+              data_type_identifier: DATE
+          - column_constraint_segment:
+            - keyword: DEFAULT
+            - keyword: DATE
+            - date_constructor_literal: "'2000-01-01'"
+          - column_constraint_segment:
+            - keyword: NOT
+            - keyword: 'NULL'
+        - end_bracket: )
+      - oracle_physical_attributes:
+          keyword: TABLESPACE
+          object_reference:
+            naked_identifier: data_ts
   - statement_terminator: ;
   - statement:
       create_table_statement:
