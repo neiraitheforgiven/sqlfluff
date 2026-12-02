@@ -3,7 +3,7 @@
 # computed by SQLFluff when running the tests. Please run
 # `python test/generate_parse_fixture_yml.py`  to generate them after adding or
 # altering SQL files.
-_hash: a47a85e1f94be8c449728211975c5345f067d4d9553b3b8bb6731d5b4f42b98a
+_hash: d94b0791036838d2911f3e70c0646537e6da9f1d7bfa1d8b61190dd577d6fdd3
 file:
 - batch:
     statement:
@@ -34,11 +34,12 @@ file:
           begin_end_block:
           - keyword: BEGIN
           - statement:
-              case_expression:
+              case_statement:
               - keyword: CASE
-              - when_clause:
+              - case_statement_when:
                 - keyword: WHEN
-                - keyword: INSERTING
+                - expression:
+                    keyword: INSERTING
                 - keyword: THEN
                 - statement:
                     function:
@@ -54,13 +55,19 @@ file:
                             quoted_literal: "'Inserting'"
                           end_bracket: )
                 - statement_terminator: ;
-              - when_clause:
+              - case_statement_when:
                 - keyword: WHEN
-                - keyword: UPDATING
-                - bracketed:
-                    start_bracket: (
-                    quoted_literal: "'salary'"
-                    end_bracket: )
+                - expression:
+                    function:
+                      function_name:
+                        function_name_identifier:
+                          function_name_identifier: UPDATING
+                      function_contents:
+                        bracketed:
+                          start_bracket: (
+                          expression:
+                            quoted_literal: "'salary'"
+                          end_bracket: )
                 - keyword: THEN
                 - statement:
                     function:
@@ -76,13 +83,19 @@ file:
                             quoted_literal: "'Updating salary'"
                           end_bracket: )
                 - statement_terminator: ;
-              - when_clause:
+              - case_statement_when:
                 - keyword: WHEN
-                - keyword: UPDATING
-                - bracketed:
-                    start_bracket: (
-                    quoted_literal: "'department_id'"
-                    end_bracket: )
+                - expression:
+                    function:
+                      function_name:
+                        function_name_identifier:
+                          function_name_identifier: UPDATING
+                      function_contents:
+                        bracketed:
+                          start_bracket: (
+                          expression:
+                            quoted_literal: "'department_id'"
+                          end_bracket: )
                 - keyword: THEN
                 - statement:
                     function:
@@ -98,9 +111,10 @@ file:
                             quoted_literal: "'Updating department ID'"
                           end_bracket: )
                 - statement_terminator: ;
-              - when_clause:
+              - case_statement_when:
                 - keyword: WHEN
-                - keyword: DELETING
+                - expression:
+                    keyword: DELETING
                 - keyword: THEN
                 - statement:
                     function:

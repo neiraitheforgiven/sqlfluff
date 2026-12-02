@@ -102,3 +102,14 @@ BEGIN
   END CASE;
 END;
 /
+CREATE OR REPLACE TRIGGER test.trigger_if_mixed_conditions
+BEFORE INSERT OR UPDATE ON test.employees
+FOR EACH ROW
+BEGIN
+  IF INSERTING OR (UPDATING AND :new.last_modified <> :old.last_modified) THEN
+    NULL;
+  ELSIF :new.salary IS NOT NULL AND NOT UPDATING('salary') THEN
+    NULL;
+  END IF;
+END;
+/

@@ -889,6 +889,7 @@ oracle_dialect.replace(
                     ),
                 ),
             ),
+            Ref("TriggerPredicatesGrammar"),
             Ref("TriggerCorrelationReferenceSegment"),
             Bracketed(
                 OneOf(

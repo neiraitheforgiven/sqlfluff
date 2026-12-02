@@ -3,7 +3,7 @@
 # computed by SQLFluff when running the tests. Please run
 # `python test/generate_parse_fixture_yml.py`  to generate them after adding or
 # altering SQL files.
-_hash: 0725829b873942a2924200c5ddea06fc6db0ebb02529333524658540c7345552
+_hash: 002d7c5a0c0c8b1c13433055e84819482b5fb201d5e6433ea5c84b85567ef47c
 file:
 - batch:
     statement:
@@ -503,45 +503,151 @@ file:
           begin_end_block:
           - keyword: BEGIN
           - statement:
-              case_expression:
+              case_statement:
               - keyword: CASE
-              - when_clause:
+              - case_statement_when:
                 - keyword: WHEN
-                - keyword: UPDATING
-                - bracketed:
-                    start_bracket: (
-                    quoted_literal: "'col'"
-                    end_bracket: )
-                - keyword: OR
-                - keyword: INSERTING
+                - expression:
+                    function:
+                      function_name:
+                        function_name_identifier:
+                          function_name_identifier: UPDATING
+                      function_contents:
+                        bracketed:
+                          start_bracket: (
+                          expression:
+                            quoted_literal: "'col'"
+                          end_bracket: )
+                    binary_operator: OR
+                    keyword: INSERTING
                 - keyword: THEN
                 - statement:
                     null_statement:
                       keyword: 'NULL'
                 - statement_terminator: ;
-              - when_clause:
+              - case_statement_when:
                 - keyword: WHEN
-                - keyword: NOT
-                - keyword: DELETING
-                - keyword: AND
-                - keyword: UPDATING
-                - bracketed:
-                    start_bracket: (
-                    quoted_literal: "'other_col'"
-                    end_bracket: )
+                - expression:
+                  - keyword: NOT
+                  - keyword: DELETING
+                  - binary_operator: AND
+                  - function:
+                      function_name:
+                        function_name_identifier:
+                          function_name_identifier: UPDATING
+                      function_contents:
+                        bracketed:
+                          start_bracket: (
+                          expression:
+                            quoted_literal: "'other_col'"
+                          end_bracket: )
                 - keyword: THEN
                 - statement:
                     null_statement:
                       keyword: 'NULL'
                 - statement_terminator: ;
-              - else_clause:
-                  keyword: ELSE
-                  statement:
-                    null_statement:
-                      keyword: 'NULL'
-                  statement_terminator: ;
+              - keyword: ELSE
+              - statement:
+                  null_statement:
+                    keyword: 'NULL'
+              - statement_terminator: ;
               - keyword: END
               - keyword: CASE
+          - statement_terminator: ;
+          - keyword: END
+      - statement_terminator: ;
+    slash_buffer_executor:
+      slash: /
+- batch:
+    statement:
+      create_trigger_statement:
+      - keyword: CREATE
+      - keyword: OR
+      - keyword: REPLACE
+      - keyword: TRIGGER
+      - trigger_reference:
+        - naked_identifier: test
+        - dot: .
+        - naked_identifier: trigger_if_mixed_conditions
+      - keyword: BEFORE
+      - dml_event_clause:
+        - keyword: INSERT
+        - keyword: OR
+        - keyword: UPDATE
+        - keyword: 'ON'
+        - table_reference:
+          - naked_identifier: test
+          - dot: .
+          - naked_identifier: employees
+      - keyword: FOR
+      - keyword: EACH
+      - keyword: ROW
+      - statement:
+          begin_end_block:
+          - keyword: BEGIN
+          - statement:
+              if_then_statement:
+              - if_clause:
+                - keyword: IF
+                - expression:
+                    keyword: INSERTING
+                    binary_operator: OR
+                    bracketed:
+                      start_bracket: (
+                      expression:
+                      - keyword: UPDATING
+                      - binary_operator: AND
+                      - bind_variable:
+                          bind_colon: ':'
+                          trigger_correlation_name:
+                            keyword: new
+                          dot: .
+                          naked_identifier: last_modified
+                      - comparison_operator:
+                        - raw_comparison_operator: <
+                        - raw_comparison_operator: '>'
+                      - bind_variable:
+                          bind_colon: ':'
+                          trigger_correlation_name:
+                            keyword: old
+                          dot: .
+                          naked_identifier: last_modified
+                      end_bracket: )
+                - keyword: THEN
+              - statement:
+                  null_statement:
+                    keyword: 'NULL'
+              - statement_terminator: ;
+              - keyword: ELSIF
+              - expression:
+                - bind_variable:
+                    bind_colon: ':'
+                    trigger_correlation_name:
+                      keyword: new
+                    dot: .
+                    naked_identifier: salary
+                - keyword: IS
+                - keyword: NOT
+                - null_literal: 'NULL'
+                - binary_operator: AND
+                - keyword: NOT
+                - function:
+                    function_name:
+                      function_name_identifier:
+                        function_name_identifier: UPDATING
+                    function_contents:
+                      bracketed:
+                        start_bracket: (
+                        expression:
+                          quoted_literal: "'salary'"
+                        end_bracket: )
+              - keyword: THEN
+              - statement:
+                  null_statement:
+                    keyword: 'NULL'
+              - statement_terminator: ;
+              - keyword: END
+              - keyword: IF
           - statement_terminator: ;
           - keyword: END
       - statement_terminator: ;
