@@ -190,9 +190,12 @@ oracle_dialect.insert_lexer_matchers(
 
 oracle_dialect.add(
     CollectionSubscriptGrammar=Bracketed(Ref("ExpressionSegment")),
+    OracleRowsIdentifierSegment=StringParser(
+        "ROWS", IdentifierSegment, type="naked_identifier"
+    ),
     OracleKeywordRecordFieldGrammar=OneOf(
         StringParser("DATE", IdentifierSegment, type="naked_identifier"),
-        StringParser("ROWS", IdentifierSegment, type="naked_identifier"),
+        Ref("OracleRowsIdentifierSegment"),
         StringParser("VISIBLE", IdentifierSegment, type="naked_identifier"),
     ),
     OracleRecordFieldIdentifierGrammar=OneOf(
@@ -2243,6 +2246,14 @@ class ObjectReferenceSegment(ansi.ObjectReferenceSegment):
 
     # Allow whitespace
     match_grammar: Matchable = OneOf(
+        Sequence(
+            Ref("OracleRowsIdentifierSegment"),
+            Ref("ObjectReferenceDelimiterGrammar"),
+            Delimited(
+                Ref("OracleRecordFieldIdentifierGrammar"),
+                delimiter=Ref("ObjectReferenceDelimiterGrammar"),
+            ),
+        ),
         Sequence(
             Ref("SingleIdentifierGrammar"),
             Ref("ObjectReferenceDelimiterGrammar"),
@@ -4470,7 +4481,9 @@ class ForLoopStatementSegment(BaseSegment):
         "FOR",
         Delimited(
             Sequence(
-                Ref("SingleIdentifierGrammar"),
+                OneOf(
+                    Ref("SingleIdentifierGrammar"), Ref("OracleRowsIdentifierSegment")
+                ),
                 OneOf("MUTABLE", "IMMUTABLE", optional=True),
             )
         ),
