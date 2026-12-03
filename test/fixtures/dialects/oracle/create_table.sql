@@ -22,6 +22,11 @@ CREATE TABLE t5 (id NUMBER DEFAULT myschema.some_seq.CURRVAL);
 
 CREATE TABLE t6 (id NUMBER DEFAULT myschema.some_seq.NEXTVAL);
 
+CREATE TABLE t_sequence_defaults (
+    id NUMBER DEFAULT "APP"."SEQ_ITEMS"."NEXTVAL" NOT NULL,
+    previous_id NUMBER DEFAULT "Seq_Items".CURRVAL
+);
+
 CREATE TABLE t_history (
     history_end DATE DEFAULT TIMESTAMP '2999-12-31 23:59:59',
     history_start DATE DEFAULT DATE '2000-01-01' NOT NULL

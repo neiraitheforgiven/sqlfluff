@@ -202,14 +202,24 @@ oracle_dialect.add(
     InquiryDirectiveSegment=TypedParser(
         "inquiry_directive", LiteralSegment, type="inquiry_directive"
     ),
+    SequencePseudocolumnNameGrammar=OneOf(
+        "NEXTVAL",
+        "CURRVAL",
+        RegexParser(
+            r'"(?:NEXTVAL|CURRVAL)"',
+            SymbolSegment,
+            type="quoted_sequence_pseudocolumn",
+            ignore_case=False,
+        ),
+    ),
     SequencePseudocolumnGrammar=OneOf(
         # 3-part: schema.sequence.{NEXTVAL|CURRVAL}
         Sequence(
-            Ref("NakedIdentifierSegment"),
+            Ref("SingleIdentifierGrammar"),
             Ref("DotSegment"),
-            Ref("NakedIdentifierSegment"),
+            Ref("SingleIdentifierGrammar"),
             Ref("DotSegment"),
-            OneOf("NEXTVAL", "CURRVAL"),
+            Ref("SequencePseudocolumnNameGrammar"),
             Sequence(
                 Ref("AtSignSegment"),
                 Ref("DatabaseLinkReferenceSegment"),
@@ -219,9 +229,9 @@ oracle_dialect.add(
         ),
         # 2-part: sequence.{NEXTVAL|CURRVAL}
         Sequence(
-            Ref("NakedIdentifierSegment"),
+            Ref("SingleIdentifierGrammar"),
             Ref("DotSegment"),
-            OneOf("NEXTVAL", "CURRVAL"),
+            Ref("SequencePseudocolumnNameGrammar"),
             Sequence(
                 Ref("AtSignSegment"),
                 Ref("DatabaseLinkReferenceSegment"),
