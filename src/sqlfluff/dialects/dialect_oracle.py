@@ -196,6 +196,7 @@ oracle_dialect.add(
     OracleKeywordRecordFieldGrammar=OneOf(
         StringParser("DATE", IdentifierSegment, type="naked_identifier"),
         Ref("OracleRowsIdentifierSegment"),
+        StringParser("SESSION", IdentifierSegment, type="naked_identifier"),
         StringParser("VISIBLE", IdentifierSegment, type="naked_identifier"),
     ),
     OracleRecordFieldIdentifierGrammar=OneOf(
