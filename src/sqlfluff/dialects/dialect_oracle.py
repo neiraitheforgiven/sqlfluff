@@ -2415,12 +2415,21 @@ class OracleSubprogramNameSegment(BaseSegment):
     )
 
 
+class OracleValueFunctionNameSegment(BaseSegment):
+    """Contextual VALUE function name."""
+
+    type = "function_name"
+    match_grammar: Matchable = StringParser(
+        "VALUE", IdentifierSegment, type="function_name_identifier", casefold=str.upper
+    )
+
+
 class OracleValueFunctionSegment(BaseSegment):
     """The PL/SQL VALUE function, which collides with the VALUES clause."""
 
     type = "function"
     match_grammar: Matchable = Sequence(
-        "VALUE",
+        Ref("OracleValueFunctionNameSegment"),
         Ref("FunctionContentsSegment"),
     )
 
