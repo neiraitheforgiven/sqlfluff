@@ -18,6 +18,9 @@ CREATE OR REPLACE PACKAGE BODY pkg_nested_access AS
     t_Index := GetGroups(1).Details.COUNT + 1;
     t_Index := api.GetGroups(1).Details.COUNT + 1;
     t_Index := t_Groups(1)."ContactInfoList".COUNT + 1;
+    IF t_Groups(1).ContactInfoList.EXISTS(t_Index) THEN
+      t_Index := t_Groups(1).ContactInfoList.NEXT(t_Index);
+    END IF;
 
     t_Groups(1).ContactInfoList(
       t_Groups(1).ContactInfoList.COUNT + 1

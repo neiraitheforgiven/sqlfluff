@@ -974,12 +974,15 @@ oracle_dialect.replace(
         Ref("AccessorGrammar", optional=True),
         allow_gaps=True,
     ),
-    # Oracle record and object fields can be read directly from a function result.
+    # Oracle fields and methods can follow a function result or collection element.
     AccessorGrammar=AnyNumberOf(
         Ref("ArrayAccessorSegment"),
         Sequence(
             Ref("DotSegment"),
-            Ref("OracleRecordFieldIdentifierGrammar"),
+            OneOf(
+                Ref("FunctionSegment"),
+                Ref("OracleRecordFieldIdentifierGrammar"),
+            ),
             allow_gaps=False,
         ),
     ),
