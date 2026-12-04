@@ -1353,7 +1353,10 @@ class StatementSegment(ansi.StatementSegment):
             Ref("ExecuteImmediateSegment"),
             Ref(
                 "FunctionSegment",
-                exclude=Sequence("WHEN", Ref("ExpressionSegment"), "THEN"),
+                exclude=OneOf(
+                    "ELSIF",
+                    Sequence("WHEN", Ref("ExpressionSegment"), "THEN"),
+                ),
             ),
             Ref("IfExpressionStatement"),
             Ref("CaseStatementSegment"),
