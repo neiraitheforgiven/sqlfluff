@@ -4638,6 +4638,7 @@ class OpenForStatementSegment(BaseSegment):
         OneOf(
             Ref("SingleQuotedIdentifierSegment"),
             Ref("ParenthesizedQuerySegment"),
+            Ref("SetExpressionSegment"),
             Ref("SelectStatementSegment"),
             Ref("SingleIdentifierGrammar"),
         ),

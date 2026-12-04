@@ -11930,3 +11930,106 @@ loop limit=10 rule=TQ03 before_sha256=7c5baed5be7c1a37d8b7d50b63c983d611f33ca515
 +    NULL;
  END;
  /
+
+loop limit=10 rule=TQ03 before_sha256=1198964f32d93229ec6b3281222d1c0ce7fc6b34fcccfe447be3b65ad1af7c1d after_sha256=83e1756b66b442ba581555d26e0ff576871d57b02148cc6598c1593725848dc1
+--- <string> (before)
++++ <string> (after)
+@@ -1,41 +1,73 @@
+-(SELECT id FROM records) ORDER BY id;
++(SELECT id FROM records)
++ORDER BY id;
+ 
+-((SELECT id FROM records)) ORDER BY id DESC NULLS LAST FETCH FIRST 5 ROWS ONLY;
++((SELECT id FROM records))
++ORDER BY id DESC NULLS last FETCH first 5 ROWS ONLY;
+ 
+-(SELECT id FROM records UNION ALL SELECT id FROM archived_records) ORDER BY id;
++(
+ 
+-SELECT id FROM records
+-WHERE id > (SELECT MIN(id) FROM archived_records)
++    SELECT id FROM records
++    UNION ALL
++    SELECT id FROM archived_records
++)
++ORDER BY id;
++
++SELECT id
++FROM records
++WHERE id > (SELECT min(id) FROM archived_records)
+ ORDER BY id;
+ 
+ DECLARE
+-  CURSOR c_records IS (
+-    SELECT id, expiry_date
+-    FROM records
+-    WHERE expiry_date <= TRUNC(SYSDATE)
+-  ) ORDER BY expiry_date;
++    CURSOR c_records IS
++        (
++            SELECT
++                id,
++                expiry_date
++            FROM records
++            WHERE expiry_date <= trunc(sysdate)
++        )
++        ORDER BY expiry_date;
+ BEGIN
+-  FOR r IN c_records LOOP
+-    NULL;
++    FOR r IN c_records LOOP
++        NULL;
+   END LOOP;
+ END;
+ /
+ 
+ CREATE OR REPLACE PACKAGE BODY pkg_test IS
+-  PROCEDURE ReadRecords IS
+-    CURSOR c_records IS (
+-      WITH recent AS (SELECT id FROM records)
+-      SELECT id FROM recent
+-    ) ORDER BY id;
++  /*----------------------------------------------------------------------------
++   * Readrecords()
++   *--------------------------------------------------------------------------*/
++    PROCEDURE Readrecords IS
++      CURSOR c_records IS
++          (
++              WITH recent AS (
++                  SELECT id
++                  FROM records
++              )
++
++              SELECT id
++              FROM recent
++          )
++          ORDER BY id;
+   BEGIN
+-    FOR r IN ((SELECT id FROM records) ORDER BY id) LOOP
+-      NULL;
+-    END LOOP;
+-  END ReadRecords;
++        FOR r IN ((
++            SELECT id
++            FROM records
++        )
++        ORDER BY id
++          ) LOOP
++                NULL;
++        END LOOP;
++END readrecords;
++
+ END pkg_test;
+-/
+ 
+-BEGIN
+-  OPEN c_records FOR (SELECT id FROM records) ORDER BY id;
++        /
++
++          BEGIN
++            OPEN c_records FOR
++            (SELECT id FROM records)
++            ORDER BY id;
+ END;
+-/
++        /
